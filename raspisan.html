@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание | EduOnline</title>
+    <style>
+        :root {
+            --primary: #792EB3;
+            --secondary: #A8E33A;
+            --accent: #EE56C8;
+            --info: #4557CC;
+            --light: #D9D9D9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Шапка */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Основной контент */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+        
+        /* Боковая панель */
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+        
+        .profile-card {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--light);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-email {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .edit-profile-btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background-color: transparent;
+            width: 100%;
+            line-height: 1.3;
+            white-space: normal;
+            word-wrap: break-word;
+            height: auto;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .edit-profile-btn:hover {
+            background-color: rgba(121, 46, 179, 0.1);
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            color: #555;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(121, 46, 179, 0.1);
+            color: var(--primary);
+        }
+        
+        .nav-link i {
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Основная область - Расписание */
+        .main-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 2rem;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .schedule-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .schedule-period {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .schedule-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .schedule-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .schedule-arrow:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .schedule-view {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .view-btn {
+            padding: 0.5rem 1rem;
+            background-color: transparent;
+            border: none;
+            color: #666;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Календарь недели */
+        .week-calendar {
+            margin-bottom: 2rem;
+        }
+        
+        .week-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .week-day {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .week-day.active {
+            color: var(--primary);
+        }
+        
+        .week-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .date-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .date-cell:hover {
+            background-color: rgba(121, 46, 179, 0.1);
+        }
+        
+        .date-cell.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .date-cell.today {
+            position: relative;
+            color: var(--primary);
+        }
+        
+        .date-cell.today::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+        }
+        
+        /* Список событий */
+        .events-list {
+            list-style: none;
+        }
+        
+        .event-item {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-time {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .event-type {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: rgba(168, 227, 58, 0.2);
+            color: #333;
+        }
+        
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-course {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6a299e;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(121, 46, 179, 0.1);
+        }
+        
+        /* Пустое расписание */
+        .empty-schedule {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .empty-schedule i {
+            font-size: 3rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-schedule p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .schedule-nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .week-header, .week-dates {
+                grid-template-columns: repeat(7, 40px);
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Edu<span>Online</span></a>
+            <div class="user-menu">
+                <div class="user-avatar">ИИ</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="dashboard-container">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar">ИИ</div>
+                <h3 class="profile-name">Иван Иванов</h3>
+                <p class="profile-email">student@example.com</p>
+                <a href="#" class="edit-profile-btn">Редактировать<br>профиль</a>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+                    <li class="nav-item"><a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i> Мои курсы</a></li>
+                    <li class="nav-item"><a href="schedule.html" class="nav-link active"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
+                    <li class="nav-item"><a href="assignments.html" class="nav-link"><i class="fas fa-tasks"></i> Задания</a></li>
+                    <li class="nav-item"><a href="progress.html" class="nav-link"><i class="fas fa-chart-line"></i> Прогресс</a></li>
+                    <li class="nav-item"><a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i> Сертификаты</a></li>
+                    <li class="nav-item"><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Настройки</a></li>
+                    <li class="nav-item"><a href="logout.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Выход</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Основная область - Расписание -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Расписание</h1>
+                <div class="schedule-nav">
+                    <div class="schedule-arrows">
+                        <div class="schedule-arrow"><i class="fas fa-chevron-left"></i></div>
+                        <div class="schedule-arrow"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                    <div class="schedule-period">23 - 29 октября 2023</div>
+                </div>
+            </div>
+            
+            <div class="schedule-view">
+                <button class="view-btn active">День</button>
+                <button class="view-btn">Неделя</button>
+                <button class="view-btn">Месяц</button>
+            </div>
+            
+            <!-- Календарь недели -->
+            <div class="week-calendar">
+                <div class="week-header">
+                    <div class="week-day">Пн</div>
+                    <div class="week-day">Вт</div>
+                    <div class="week-day">Ср</div>
+                    <div class="week-day active">Чт</div>
+                    <div class="week-day">Пт</div>
+                    <div class="week-day">Сб</div>
+                    <div class="week-day">Вс</div>
+                </div>
+                <div class="week-dates">
+                    <div class="date-cell">23</div>
+                    <div class="date-cell">24</div>
+                    <div class="date-cell">25</div>
+                    <div class="date-cell active today">26</div>
+                    <div class="date-cell">27</div>
+                    <div class="date-cell">28</div>
+                    <div class="date-cell">29</div>
+                </div>
+            </div>
+            
+            <!-- Список событий -->
+            <h2 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 1.5rem;">Четверг, 26 октября</h2>
+            
+            <ul class="events-list">
+                <!-- Событие 1 -->
+                <li class="event-item">
+                    <div class="event-header">
+                        <span class="event-time">10:00 - 11:30</span>
+                        <span class="event-type">Лекция</span>
+                    </div>
+                    <h3 class="event-title">Основы JavaScript: функции и замыкания</h3>
+                    <p class="event-course">Курс: Полный курс JavaScript</p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Присоединиться</a>
+                        <a href="#" class="btn btn-outline">Добавить в календарь</a>
+                    </div>
+                </li>
+                
+                <!-- Событие 2 -->
+                <li class="event-item" style="border-left-color: var(--accent);">
+                    <div class="event-header">
+                        <span class="event-time">14:00 - 15:30</span>
+                        <span class="event-type">Практика</span>
+                    </div>
+                    <h3 class="event-title">Разработка интерфейсов: Figma</h3>
+                    <p class="event-course">Курс: Основы UI/UX дизайна</p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Присоединиться</a>
+                        <a href="#" class="btn btn-outline">Добавить в календарь</a>
+                    </div>
+                </li>
+                
+                <!-- Событие 3 -->
+                <li class="event-item" style="border-left-color: var(--info);">
+                    <div class="event-header">
+                        <span class="event-time">18:00 - 19:30</span>
+                        <span class="event-type">Консультация</span>
+                    </div>
+                    <h3 class="event-title">Разбор домашнего задания</h3>
+                    <p class="event-course">Курс: Digital-маркетинг 2023</p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Присоединиться</a>
+                        <a href="#" class="btn btn-outline">Добавить в календарь</a>
+                    </div>
+                </li>
+            </ul>
+        </main>
+    </div>
+    
+    <script>
+        // Логика расписания
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewBtns = document.querySelectorAll('.view-btn');
+            const dateCells = document.querySelectorAll('.date-cell');
+            const scheduleArrows = document.querySelectorAll('.schedule-arrow');
+            
+            // Переключение вида расписания
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // Здесь должна быть логика переключения вида
+                });
+            });
+            
+            // Выбор даты
+            dateCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    dateCells.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    // Здесь должна быть логика загрузки событий для выбранной даты
+                });
+            });
+            
+            // Навигация по неделям
+            scheduleArrows.forEach(arrow => {
+                arrow.addEventListener('click', function() {
+                    // Здесь должна быть логика переключения недель
+                });
+            });
+        });
+    </script>
+</body>
+</html>
